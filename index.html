@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Show Your tricks.com</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信號連接 | 秘密邀請</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --bg: #050505;
+            --white: #ffffff;
+            --glitch-red: #ff0000;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background: var(--bg);
+            color: var(--white);
+            /* 使用更現代的黑體，增加專業感 */
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 噪點層 */
+        .noise {
+            position: fixed; inset: 0;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .container { height: 500vh; }
+
+        .scene {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100vh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+
+        /* 背景微弱網格 */
+        .grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        /* HDMI 線材與接頭 */
+        .cable-track {
+            position: absolute;
+            top: 0;
+            width: 1.5px;
+            background: linear-gradient(to bottom, transparent, var(--white));
+            height: 0;
+            z-index: 5;
+            display: flex; justify-content: center;
+        }
+
+        .head {
+            position: absolute;
+            bottom: 0;
+            width: 28px; height: 38px;
+            background: var(--white);
+            border-radius: 2px;
+            transform: translateY(100%);
+        }
+
+        .head::after {
+            content: '';
+            position: absolute; bottom: -8px; left: 4px;
+            width: 20px; height: 8px;
+            background: var(--white);
+            clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+        }
+
+        /* 資訊內容 */
+        .data-stream {
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            text-align: left;
+            padding: 40px;
+            border-left: 1px solid var(--white);
+            filter: blur(15px);
+            mix-blend-mode: difference;
+        }
+
+        .tag {
+            font-size: 12px;
+            letter-spacing: 2px;
+            opacity: 0.6;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 600;
+            margin: 10px 0 20px 0;
+            line-height: 1;
+            letter-spacing: -2px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: 20px 40px;
+            font-size: 14px;
+            font-family: monospace; /* 時間與座標使用等寬字體 */
+        }
+
+        .info-item b {
+            display: block;
+            opacity: 0.4;
+            font-weight: normal;
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        /* 提示字 */
+        .hint {
+            position: absolute; bottom: 40px;
+            font-size: 11px; opacity: 0.4;
+            letter-spacing: 8px;
+            text-indent: 8px;
+        }
+
+        /* Glitch 動畫 */
+        .glitch-flash {
+            animation: glitch 0.2s cubic-bezier(.25,.46,.45,.94) both;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); filter: hue-rotate(0deg); }
+            20% { transform: translate(-10px, 5px); filter: hue-rotate(90deg) invert(1); }
+            40% { transform: translate(10px, -5px); }
+            60% { transform: translate(-5px, 0); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="grid"></div>
+
+<div class="container">
+    <div class="scene" id="scene">
+        
+        <div class="cable-track" id="cable">
+            <div class="head"></div>
+        </div>
+
+        <div class="data-stream" id="content">
+            <div class="tag">VJ Gear & Tricks LAN Party // 2026</div>
+            <div class="title">SHOW YOUR 小撇步：<br>2026 視覺藝術產業實戰交流會</div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <b>DATE / 日期</b>
+                    2026.04.21 (TUE)
+                </div>
+                <div class="info-item">
+                    <b>TIME / 時間</b>
+                    13:00 - 17:00
+                </div>
+                <div class="info-item">
+                    <b>LOCATION / 地點</b>
+                    台北流行音樂中心 Live House D
+                </div>
+                <div class="info-item">
+                    <b>SIGNAL SOURCE/邀請單位</b>
+                    海放設計有限公司/Hyper Design
+                </div>
+            </div>
+            
+            <p style="margin-top: 50px; font-size: 12px; opacity: 0.5;">
+                * 請確保您的視覺感測器已開啟。嚴禁外部光源。
+            </p>
+        </div>
+
+        <div class="hint" id="hint">向下捲動以建立連結</div>
+    </div>
+</div>
+
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // 線條下降
+    gsap.to("#cable", {
+        scrollTrigger: {
+            trigger: ".container",
+            start: "top top",
+            end: "80% center",
+            scrub: 1,
+        },
+        height: "65vh",
+        ease: "none"
+    });
+
+    // 提示消失
+    gsap.to("#hint", {
+        scrollTrigger: {
+            trigger: ".container",
+            start: "5% top",
+            end: "15% top",
+            scrub: true,
+        },
+        opacity: 0
+    });
+
+    // 接通特效
+    ScrollTrigger.create({
+        trigger: ".container",
+        start: "75% center",
+        onEnter: () => {
+            const content = document.getElementById('content');
+            const scene = document.getElementById('scene');
+            
+            scene.classList.add('glitch-flash');
+            
+            gsap.to(content, {
+                opacity: 1,
+                filter: "blur(0px)",
+                duration: 0.8,
+                ease: "power4.out"
+            });
+
+            setTimeout(() => {
+                scene.classList.remove('glitch-flash');
+            }, 500);
+        },
+        onLeaveBack: () => {
+            gsap.to("#content", { opacity: 0, filter: "blur(15px)", duration: 0.5 });
+        }
+    });
+
+    // 滑鼠位移感 (VJ 質感)
+    document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 15;
+        const y = (e.clientY / window.innerHeight - 0.5) * 15;
+        gsap.to("#content", { x: x, y: y, duration: 2, ease: "power2.out" });
+        gsap.to(".grid", { x: x * 0.5, y: y * 0.5, duration: 3 });
+    });
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
